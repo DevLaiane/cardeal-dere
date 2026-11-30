@@ -1,0 +1,9 @@
+server {
+    listen 80;
+    server_name www.cardeal.local cardeal.local;
+
+    root  /var/www/cardeal;
+    index index.html;
+
+    access_log /var/log/nginx/cardeal_access.log;
+}
