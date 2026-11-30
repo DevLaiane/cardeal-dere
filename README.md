@@ -1,4 +1,4 @@
-# Infraestrutura de rede — Cardeal Ltda
+# Infraestrutura de rede Cardeal Ltda
 
 Projeto da disciplina de Redes de Computadores (UFPel). Implementa a rede
 interna da empresa ficticia Cardeal Ltda em tres maquinas virtuais Debian 13
