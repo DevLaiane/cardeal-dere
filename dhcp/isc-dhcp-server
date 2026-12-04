@@ -1,2 +1,8 @@
+# /etc/default/isc-dhcp-server na VM gw
+# Em quais interfaces o servidor DHCP escuta.
+#
+# Limitar a enp0s8 (a LAN) e essencial: sem isto ele tentaria servir tambem
+# na WAN, onde ja existe o DHCP do NAT do VirtualBox. Dois servidores DHCP
+# no mesmo segmento e problema - o cliente aceita a primeira oferta que chegar.
 INTERFACESv4="enp0s8"
 INTERFACESv6=""
