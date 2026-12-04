@@ -1,9 +1,17 @@
+# /etc/nginx/sites-available/cardeal na VM app
+# Site interno da empresa.
 server {
-    listen 80;
+    listen 80;   # HTTP puro. Sem TLS de proposito: com HTTPS a captura do
+                 # Wireshark mostraria so o handshake cifrado, e a pergunta
+                 # do enunciado sobre a URL ficaria sem resposta possivel.
+
+    # Por quais nomes este site responde. E o cabecalho Host da requisicao
+    # que o Nginx compara com esta linha - e o que permite hospedar varios
+    # sites num mesmo endereco IP.
     server_name www.cardeal.local cardeal.local;
 
-    root  /var/www/cardeal;
-    index index.html;
+    root  /var/www/cardeal;   # onde ficam os arquivos do site
+    index index.html;         # arquivo servido quando se pede apenas "/"
 
     access_log /var/log/nginx/cardeal_access.log;
 }
