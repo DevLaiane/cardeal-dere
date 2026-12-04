@@ -1,8 +1,16 @@
+// /etc/bind/named.conf.local na VM gw
+// Declara as zonas das quais esta maquina e dona (type master = autoritativa).
+
+// Zona direta: traduz nome em endereco.
 zone "cardeal.local" {
     type master;
     file "/etc/bind/db.cardeal.local";
 };
 
+// Zona reversa: traduz endereco em nome, via registros PTR.
+// Nao e exigida pelo enunciado. Foi incluida porque o custo e baixo e porque
+// sem ela o Postfix registra avisos ao nao conseguir resolver o nome de quem
+// se conecta. O nome da zona e o /24 escrito ao contrario, mais in-addr.arpa.
 zone "10.168.192.in-addr.arpa" {
     type master;
     file "/etc/bind/db.192.168.10";
