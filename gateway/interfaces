@@ -1,13 +1,28 @@
+# /etc/network/interfaces na VM gw
+# A gw e a unica maquina com duas interfaces: um pe em cada rede.
+
 source /etc/network/interfaces.d/*
 
 auto lo
 iface lo inet loopback
 
-# WAN - NAT do VirtualBox (adaptador 1)
+# ---------------------------------------------------------------------------
+# WAN - adaptador 1, ligado ao NAT do VirtualBox.
+# Faz o papel do link do provedor. Recebe 10.0.2.15 do proprio VirtualBox,
+# endereco que NAO faz parte do plano de enderecamento da empresa.
+# ---------------------------------------------------------------------------
 allow-hotplug enp0s3
 iface enp0s3 inet dhcp
 
-# LAN - Rede Interna cardeal (adaptador 2)
+# ---------------------------------------------------------------------------
+# LAN - adaptador 2, ligado a Rede Interna "cardeal".
+# Endereco fixo porque esta interface E o gateway da rede: e para ela que
+# todos os clientes mandam o que nao e local.
+#
+# Repare que NAO existe linha "gateway" aqui. A rota padrao da maquina ja vem
+# pela WAN, via DHCP. Declarar outra na LAN criaria duas rotas padrao e a
+# saida passaria a depender da metrica.
+# ---------------------------------------------------------------------------
 auto enp0s8
 iface enp0s8 inet static
     address 192.168.10.1
