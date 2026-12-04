@@ -1,15 +1,27 @@
+// /etc/bind/named.conf.options na VM gw
+// Comportamento geral do BIND9.
 options {
     directory "/var/cache/bind";
 
+    // Escuta no loopback e no endereco da LAN. Nao escuta na WAN:
+    // o DNS e servico interno da empresa.
     listen-on { 127.0.0.1; 192.168.10.1; };
     listen-on-v6 { none; };
 
+    // A gw acumula dois papeis:
+    //   autoritativa para cardeal.local, porque e dona da zona;
+    //   recursiva para todo o resto, indo buscar a resposta la fora.
+    // E por isso que, se o BIND cai, o cliente perde tanto a pagina interna
+    // quanto a internet por nome.
     recursion yes;
+
+    // So a rede interna pode consultar. Evita servir de resolvedor aberto.
     allow-query     { localhost; 192.168.10.0/24; };
     allow-recursion { localhost; 192.168.10.0/24; };
 
+    // Para quem a gw repassa o que nao sabe responder.
     forwarders { 1.1.1.1; 8.8.8.8; };
-    forward only;
+    forward only;   // nao tenta a raiz por conta propria, sempre repassa
 
-    dnssec-validation no;
+    dnssec-validation no;   // ambiente de laboratorio, zona local sem assinatura
 };
