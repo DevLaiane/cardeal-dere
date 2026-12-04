@@ -1,14 +1,14 @@
-# This file describes the network interfaces available on your system
-# and how to activate them. For more information, see interfaces(5).
+# /etc/network/interfaces na VM cli
+# A estacao de trabalho do funcionario.
 
 source /etc/network/interfaces.d/*
 
-# The loopback network interface
 auto lo
 iface lo inet loopback
 
-# The primary network interface
+# A unica interface, e em DHCP. Nao ha endereco, mascara, gateway nem DNS
+# escritos aqui: tudo isso chega do servidor DHCP da gw.
+# Este arquivo e a prova de que a estacao nao foi configurada a mao.
 allow-hotplug enp0s3
 iface enp0s3 inet dhcp
-# This is an autoconfigured IPv6 interface
 iface enp0s3 inet6 auto
