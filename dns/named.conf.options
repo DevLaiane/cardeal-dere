@@ -19,7 +19,6 @@ options {
     allow-query     { localhost; 192.168.10.0/24; };
     allow-recursion { localhost; 192.168.10.0/24; };
 
-    // Para quem a gw repassa o que nao sabe responder.
     forwarders { 1.1.1.1; 8.8.8.8; };
     forward only;   // nao tenta a raiz por conta propria, sempre repassa
 
