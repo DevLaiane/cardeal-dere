@@ -1,31 +1,7 @@
-; /etc/bind/db.cardeal.local
-; Zona direta de cardeal.local. Aqui moram todos os nomes da rede.
-
-$TTL    604800              ; por quanto tempo outro servidor pode guardar em cache
+$TTL    604800
 @   IN  SOA ns.cardeal.local. admin.cardeal.local. (
-            2026112901  ; Serial - versao da zona, no formato AAAAMMDDNN.
-                        ; Serve para avisar servidores secundarios que o
-                        ; arquivo mudou. Como aqui nao ha secundario, o BIND
-                        ; recarrega pelo proprio arquivo ter sido alterado.
-            7200        ; Refresh - de quanto em quanto tempo o secundario confere
-            3600        ; Retry   - se a conferencia falhar, tenta de novo apos isto
-            604800      ; Expire  - sem contato por este tempo, o secundario desiste
-            86400 )     ; Negative TTL - por quanto tempo guardar um "nao existe"
+            2026112901 7200 3600 604800 86400 )
 
-@       IN  NS      ns.cardeal.local.   ; quem e o servidor de nomes da zona
-@       IN  MX  10  mail.cardeal.local. ; quem recebe o e-mail do dominio.
-                                        ; 10 e prioridade: menor numero e
-                                        ; tentado primeiro. Com um servidor
-                                        ; so, o valor nao muda nada.
-
-; Registros A - ligam um nome a um endereco.
-; ns e gw apontam para a mesma maquina com nomes diferentes: um para o papel
-; de servidor DNS, outro para o papel de gateway.
-ns      IN  A       192.168.10.1
-gw      IN  A       192.168.10.1
-
-; app, www e mail tambem sao a mesma maquina. Ter tres nomes permite mover
-; um servico para outra VM depois mudando so uma linha aqui.
-app     IN  A       192.168.10.10
-www     IN  A       192.168.10.10
-mail    IN  A       192.168.10.10
+@       IN  NS      ns.cardeal.local.
+1       IN  PTR     gw.cardeal.local.
+10      IN  PTR     app.cardeal.local.
